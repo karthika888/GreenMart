@@ -1,0 +1,9 @@
+# Django
+db.sqlite3
+media/
+venv/
+.env
+
+# Python
+__pycache__/
+*.pyc
