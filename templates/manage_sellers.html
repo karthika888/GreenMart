@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Sellers</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-4">
+    <h2 class="mb-4">Seller Management</h2>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Username</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for s in sellers %}
+        <tr>
+            <td>{{ s.user.username }}</td>
+
+            <!-- STATUS COLUMN -->
+            <td>
+                {% if s.user.is_active %}
+                    <span class="badge bg-success">Active</span>
+                {% else %}
+                    <span class="badge bg-secondary">Pending / Blocked</span>
+                {% endif %}
+            </td>
+
+            <!-- ACTION COLUMN -->
+            <td>
+                {% if s.user.is_active %}
+                    <!-- BLOCK BUTTON -->
+                    <form method="post" action="{% url 'block_seller' s.user.id %}">
+                        {% csrf_token %}
+                        <button class="btn btn-danger btn-sm">Block</button>
+                    </form>
+                {% else %}
+                    <!-- APPROVE BUTTON -->
+                    <form method="post" action="{% url 'approve_seller' s.user.id %}">
+                        {% csrf_token %}
+                        <button class="btn btn-success btn-sm">Approve</button>
+                    </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>
+

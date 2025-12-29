@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>view_products</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+<style>
+    body {
+        overflow-x: hidden;
+    }
+    .row {
+        margin-right: 0;
+        margin-left: 0;
+    }
+    .col-md-4 {
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+
+
+    .card {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.7s ease forwards;
+}
+
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+
+
+</head>
+<body class="bg-light">
+
+
+
+<nav class="navbar navbar-expand-lg bg-light shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-success fs-3" href="{% url 'homepage' %}">Greenmart</a>
+        <form method="GET" class="d-flex flex-grow-1 mx-3" role="search" action="{% url 'view_products' %}">
+            <input class="form-control me-2 w-100" type="search" placeholder="Search products..." name="searchtext" value="{{ search }}">
+            <button class="btn btn-success" type="submit">Search</button>
+        </form>
+
+        <div class="d-flex">
+            <a href="{% url 'cart_page' %}" class="btn btn-outline-success me-2">Cart</a>
+            <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<h2 class="text-center text-success my-4">Available Plants</h2>
+
+<div class="row">
+    {% for product in products %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+
+             <img src="{{ product.image.url }}" class="card-img-top" style="height: 400px; object-fit: cover;">
+            <div class="card-body">
+                <h5>{{ product.name }}</h5>
+                <p class="text-muted small">{{ product.category }}</p>
+
+                <p class="fw-bold text-success">Rs {{ product.price }}</p>
+
+                <div class="d-flex gap-2">
+                <a href="{% url 'product_detail' product.id %}" class="btn btn-success flex-fill">
+                    View Details
+                </a>
+                {% if product.stock > 0 %}
+    <a href="{% url 'add_to_cart' product.id %}" class="btn btn-outline-success flex-fill">
+        Add to cart
+    </a>
+{% else %}
+    <button class="btn btn-secondary flex-fill" disabled>Out of Stock</button>
+{% endif %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    {% empty %}
+    <p class="text-center text-muted">No products available yet.</p>
+    {% endfor %}
+
+
+    <div class="container">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-success my-3">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+</div>
+
+
+</body>
+</html>

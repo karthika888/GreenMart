@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>homepage</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <style>
+        .cat-link {
+    text-decoration: none;
+}
+
+.cat-card {
+    border: 1px solid #e7e7e7;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+
+    transition: all 0.3s ease;
+    box-shadow: 0 0 0 rgba(0,0,0,0);
+}
+
+.cat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 128, 0, 0.15);
+    border-color: #198754;
+}
+
+.cat-img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.cat-title {
+    text-align: center;
+    font-weight: 600;
+    color: #198754;
+    padding: 10px 0;
+    margin: 0;
+    font-size: 1rem;
+}
+
+.fade-in-up {
+    opacity: 0;
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+.fade-in-up.delay-1 {
+    animation-delay: 0.3s;
+}
+
+.fade-in-up.delay-2 {
+    animation-delay: 0.6s;
+}
+
+
+
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+
+}
+
+.new-card {
+    animation: popIn 0.6s ease-in-out;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-light shadow-sm py-3">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold text-success fs-3" href="#">GreenMart</a>
+
+
+
+        <form class="d-flex flex-grow-1 mx-3" role="search" action="{% url 'view_products' %}">
+        <input class="form-control me-2 w-100" type="search" placeholder="search products..." name="searchtext" value="{{ search }}" aria-label="Search">
+        <button class="btn btn-success" type="submit">Search</button>
+        </form>
+
+        <a href="{% url 'order_history' %}" class="btn btn-outline-success me-2">Order History</a>
+
+        <div class="d-flex">
+
+            {% if user.is_authenticated %}
+            <a href="{% url 'view_products' %}" class="btn btn-outline-success me-2">Products</a>
+            <a href="{% url 'cart_page' %}" class="btn btn-outline-success me-2">Cart</a>
+            <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+
+            {% else %}
+            <a href="{% url 'loginpage' %}" class="btn btn-outline-success me-2">Login</a>
+            <a href="{% url 'user_register' %}" class="btn btn-success">Sign Up</a>
+            {% endif %}
+
+        </div>
+    </div>
+</nav>
+
+
+
+<div class="container-fluid p-0">
+    <div class="position-relative text-center text-white">
+        <img src="{% static 'greenmartbanner.jpg' %}" class="img-fluid w-100" alt="GreenMart banner" style="max-height: 800px;object-fit: cover;">
+        <div class="position-absolute top-50 start-50 translate-middle">
+            <h1 class="fw-bold display-4 fade-in-up">Bringing Green to Every Corner</h1>
+            <p class="lead fade-in-up delay-1">Fresh. Natural. Delivered to your door.</p>
+            <a href="{% url 'view_products' %}" class="btn btn-success btn-lg mt-3 fade-in-up delay-2">Shop Now</a>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <h2 class="text-center text-success mb-4">Shop by Category</h2>
+
+    <div class="row justify-content-center">
+
+        {% comment %} Indoor {% endcomment %}
+        <div class="col-6 col-md-4 col-lg-3 mb-4">
+            <a href="{% url 'view_products' %}?category=indoor" class="cat-link">
+                <div class="cat-card">
+                    <img src="{% static 'category_images/Indoor_Plant_category.png' %}" class="cat-img">
+                    <p class="cat-title">Indoor Plants</p>
+                </div>
+            </a>
+        </div>
+
+        {% comment %} Outdoor {% endcomment %}
+        <div class="col-6 col-md-4 col-lg-3 mb-4">
+            <a href="{% url 'view_products' %}?category=outdoor" class="cat-link">
+                <div class="cat-card">
+                    <img src="{% static 'category_images/Outdoor_Plant_category.png' %}" class="cat-img">
+                    <p class="cat-title">Outdoor Plants</p>
+                </div>
+            </a>
+        </div>
+
+        {% comment %} Flowering {% endcomment %}
+        <div class="col-6 col-md-4 col-lg-3 mb-4">
+            <a href="{% url 'view_products' %}?category=flowering" class="cat-link">
+                <div class="cat-card">
+                    <img src="{% static 'category_images/floweringPlant_category.png' %}" class="cat-img">
+                    <p class="cat-title">Flowering Plants</p>
+                </div>
+            </a>
+        </div>
+
+        {% comment %} Succulent {% endcomment %}
+        <div class="col-6 col-md-4 col-lg-3 mb-4">
+            <a href="{% url 'view_products' %}?category=succulent" class="cat-link">
+                <div class="cat-card">
+                    <img src="{% static 'category_images/Succulent_plant_category.png' %}" class="cat-img">
+                    <p class="cat-title">Succulents</p>
+                </div>
+            </a>
+        </div>
+
+        {% comment %} Herbal {% endcomment %}
+        <div class="col-6 col-md-4 col-lg-3 mb-4">
+            <a href="{% url 'view_products' %}?category=herb" class="cat-link">
+                <div class="cat-card">
+                    <img src="{% static 'category_images/Herbs_plant_category.png' %}" class="cat-img">
+                    <p class="cat-title">Herbal Plants</p>
+                </div>
+            </a>
+        </div>
+
+        {% comment %} Other {% endcomment %}
+        <div class="col-6 col-md-4 col-lg-3 mb-4">
+            <a href="{% url 'view_products' %}?category=bonsai" class="cat-link">
+                <div class="cat-card">
+                    <img src="{% static 'category_images/bonsai.jpg' %}" class="cat-img">
+                    <p class="cat-title">Bonsai Plants</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+        <div class="container my-5">
+    <h2 class="text-center text-success mb-4">Recommended for You</h2>
+
+    <div class="row justify-content-center">
+
+        {% for product in recommended %}
+        <div class="col-6 col-md-4 col-lg-3 mb-4">
+            <div class="card shadow-sm">
+                <img src="{{ product.image.url }} " class="card-img-top" style="height:350px; object-fit:cover;">
+
+
+
+                <div class="card-body text-center">
+                    <h6 class="fw-bold">{{ product.name }}</h6>
+                    <p class="text-success fw-bold mb-2">₹ {{ product.price }}</p>
+
+                    <a href="{% url 'product_detail' product.id %}" class="btn btn-success btn-sm w-100">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+
+</div>
+    </div>
+
+<div class="container my-5">
+    <h2 class="text-center text-success mb-4">🌱 New Arrivals</h2>
+
+    <div class="row justify-content-center">
+        {% for product in new_arrivals %}
+        <div class="col-6 col-md-4 col-lg-3 mb-4">
+            <div class="card shadow-sm new-card">
+
+
+
+                <img src="{{ product.image.url }}" class="card-img-top" style="height:220px; object-fit:cover;">
+                <div class="card-body text-center">
+                    <h6 class="fw-bold">{{ product.name }}</h6>
+                    <p class="text-success fw-bold mb-1">₹ {{ product.price }}</p>
+                    <span class="badge bg-warning text-dark mb-2">New</span>
+                    <a href="{% url 'product_detail' product.id %}" class="btn btn-outline-success btn-sm w-100">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+</body>
+
+
+
+<footer class="bg-dark text-white pt-4 pb-3 mt-5">
+    <div class="container">
+        <div class="row">
+
+
+            <div class="col-md-3 mb-3">
+                <h5 class="text-uppercase">GreenMart</h5>
+                <p class="small">
+                    Your trusted online plant store offering indoor, outdoor, and flowering plants delivered fresh to your doorstep.
+                </p>
+            </div>
+
+
+            <div class="col-md-3 mb-3">
+                <h5 class="text-uppercase">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="{% url 'homepage' %}" class="text-white text-decoration-none">Home</a></li>
+                    <li><a href="{% url 'view_products' %}" class="text-white text-decoration-none">All Products</a></li>
+                    <li><a href="{% url 'cart_page' %}" class="text-white text-decoration-none">Cart</a></li>
+                    <li><a href="{% url 'loginpage' %}" class="text-white text-decoration-none">Login</a></li>
+                </ul>
+            </div>
+
+
+            <div class="col-md-3 mb-3">
+                <h5 class="text-uppercase">Contact Info</h5>
+                <ul class="list-unstyled small">
+                    <li><i class="bi bi-geo-alt-fill me-2"></i>GreenMart, Kochi, Kerala, India</li>
+                    <li><i class="bi bi-telephone-fill me-2"></i>+91 9999 43210</li>
+                    <li><i class="bi bi-envelope-fill me-2"></i>support@greenmart.com</li>
+                </ul>
+            </div>
+
+            <!-- Follow Us -->
+            <div class="col-md-3 mb-3">
+                <h5 class="text-uppercase">Follow Us</h5>
+                <div class="d-flex gap-3">
+                    <a href="http://facebook.com/" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.instagram.com/accounts/login/?hl=en" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                    <a href="https://x.com/" class="text-white fs-4"><i class="bi bi-twitter"></i></a>
+                    <a href="https://www.youtube.com/account" class="text-white fs-4"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="border-light">
+
+        <p class="text-center small mb-0">© 2025 GreenMart. All Rights Reserved.</p>
+    </div>
+</footer>
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+
+</html>
+
+
+

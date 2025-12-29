@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>order_history</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg bg-light shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-success fs-3">GreenMart</a>
+
+        <div class="d-flex">
+            <a href="{% url 'homepage' %}" class="btn btn-outline-success me-2">Home</a>
+            <a href="{% url 'view_products' %}" class="btn btn-outline-success me-2">Products</a>
+            <a href="{% url 'cart_page' %}" class="btn btn-outline-success me-2">Cart</a>
+            <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <h2 class="text-success fw-bold text-center mb-4">Your Order History</h2>
+
+    {% if orders %}
+        <div class="row justify-content-center">
+            {% for order in orders %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+
+                        <h5 class="fw-bold text-success">Order #{{ order.id }}</h5>
+
+                        <p><strong>Date:</strong> {{ order.created_at }}</p>
+                        <p><strong>Total Items:</strong> {{ order.total_items }}</p>
+                        <p><strong>Total Price:</strong> ₹{{ order.total_amount }}</p>
+
+                        <!-- STATUS BADGE -->
+                        <p>
+                            <strong>Status:</strong>
+                            <span class="badge
+                                {% if order.status == 'pending' %} bg-warning text-dark
+                                {% elif order.status == 'confirmed' %} bg-info text-dark
+                                {% elif order.status == 'shipped' %} bg-primary
+                                {% elif order.status == 'delivered' %} bg-success
+                                {% endif %}
+                                p-2">
+                                {{ order.status|title }}
+                            </span>
+                        </p>
+
+                        <!-- DETAILS BUTTON -->
+                        <a href="{% url 'order_detail' order.id %}" class="btn btn-success btn-sm mt-2">
+                            View Details
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center text-muted">You have no past orders.</p>
+    {% endif %}
+</div>
+
+<footer class="bg-dark text-white pt-4 pb-3 mt-5">
+    <div class="container">
+        <p class="text-center small mb-0">© 2025 GreenMart. All Rights Reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>
